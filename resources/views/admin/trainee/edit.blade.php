@@ -1,0 +1,125 @@
+@extends('layouts.admin')
+
+@section('pageStyle')
+
+<!-- Page -->
+<link rel="stylesheet" href="{{ url('/') }}/assets/assets/examples/css/forms/layouts.min599c.css?v4.0.2">
+
+@section('content')
+<!-- Page -->
+<div class="page">
+    <div class="page-header">
+      <h1 class="page-title">Edit Trainee</h1>
+      {!! $breadcrumb !!}
+    </div>
+
+    <div class="page-content">
+      <div class="panel">
+        <div class="panel-body container-fluid">
+          <div class="row row-lg">
+            <div class="col-md-12">
+                <form method="POST" action="{{route('admin.trainee.update',$trainee->id)}}">
+                    @csrf
+                    @method('PUT')
+                    <!-- Example Basic Form (Form grid) -->
+                    <div class="example-wrap">
+                        <h4 class="example-title">Edit Trainee</h4>
+                        <div class="example">
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label class="form-control-label" for="ownerFirstName">First Name</label>
+                                    <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="ownerFirstName" name="first_name" placeholder="First Name" autocomplete="off" value="{{ old('first_name', $trainee->first_name) }}"/>
+                                    @error('first_name')<div class="invalid-feedback">{{ $message }}</div> @enderror
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label class="form-control-label" for="ownerLastName">Last Name</label>
+                                    <input type="text" class="form-control" id="ownerLastName" name="last_name" placeholder="Last Name" autocomplete="off" value="{{ old('last_name', $trainee->last_name) }}"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                            <div class="form-group col-md-6">
+                                <label class="form-control-label" for="ownerEmail">Email Address</label>
+                                <input type="email" class="form-control @error('email') is-invalid @enderror" id="ownerEmail" name="email" placeholder="Email Address" autocomplete="off" value="{{ old('email', $trainee->email) }}"/>
+                                @error('email')<div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="form-control-label" for="ownerPassword">Password</label>
+                                <div class="input-group">
+                                <input type="password" class="form-control @error('password') is-invalid @enderror" id="ownerPassword" name="password" placeholder="Password" autocomplete="off" />
+                                <div class="input-group-append">
+                               <span class="input-group-text" id="togglePassword">
+                               <i class="wb-eye"></i>
+                              </span>
+                              </div>
+                            </div>
+                                @error('password')<div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            </div>
+                            <div class="row">
+                            <div class="form-group col-md-6">
+                                <label class="form-control-label" for="store">Store</label>
+                                <select class="form-control @error('store') is-invalid @enderror" id="store" name="store">
+                                    <option value="">Select Store</option>
+                                    @foreach($stores as $store)
+                                    <option value="{{$store->id}}" @if(old('store',$trainee->store_id) == $store->id) selected @endif>{{$store->store_name}}</option>
+                                    @endforeach
+                                </select>
+                                @error('store')<div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                         </div>
+                           
+                            <div class="form-group float-right">
+                                <button type="submit" class="btn btn-primary">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <!-- End Example Basic Form (Form grid) -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Page -->
+@endsection
+
+
+@section('pageScripts')
+<!-- Plugins For This Page -->
+<script src="{{ url('/') }}/assets/global/vendor/jquery-placeholder/jquery.placeholder599c.js?v4.0.2"></script>
+
+<!-- Page -->
+<script src="{{ url('/') }}/assets/assets/js/Site.min599c.js?v4.0.2"></script>
+<script src="{{ url('/') }}/assets/global/js/Plugin/asscrollable.min599c.js?v4.0.2"></script>
+<script src="{{ url('/') }}/assets/global/js/Plugin/slidepanel.min599c.js?v4.0.2"></script>
+<script src="{{ url('/') }}/assets/global/js/Plugin/switchery.min599c.js?v4.0.2"></script>
+<script src="{{ url('/') }}/assets/global/js/Plugin/jquery-placeholder.min599c.js?v4.0.2"></script>
+
+<script>
+(function(document, window, $) {
+    'use strict';
+
+    var Site = window.Site;
+    $(document).ready(function() {
+    Site.run();
+    });
+})(document, window, jQuery);
+</script>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.querySelector('#togglePassword');
+            const password = document.querySelector('#ownerPassword');
+
+            togglePassword.addEventListener('click', function () {
+                // Toggle the type attribute
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                // Toggle the eye / eye slash icon
+                this.querySelector('i').classList.toggle('wb-eye');
+                this.querySelector('i').classList.toggle('wb-eye-close');
+            });
+        });
+    </script>
+@endsection
